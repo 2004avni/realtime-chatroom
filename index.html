@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Realtime Chatroom</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Realtime Chatroom home"><span class="brand-mark">C</span><span>chatroom</span></a>
+      <span class="secure-label"><i></i> Live rooms</span>
+    </header>
+
+    <section class="layout">
+      <aside class="intro">
+        <p class="eyebrow">A place to talk</p>
+        <h1>Good conversations<br><em>start here.</em></h1>
+        <p class="intro-copy">Join a room and talk with people in real time. Your recent conversation is saved for the next visit.</p>
+        <div class="room-card"><span class="room-icon">#</span><div><b id="room-label">general</b><small>Room</small></div><span class="room-live"><i></i> LIVE</span></div>
+        <p class="privacy-note">Messages are stored by this chatroom server.</p>
+      </aside>
+
+      <section class="chat-card" aria-label="Chatroom">
+        <div class="chat-head">
+          <div class="room-title"><span class="hash">#</span><div><h2 id="heading-room">general</h2><p><span class="status-dot" id="status-dot"></span><span id="connection-status">Connecting…</span></p></div></div>
+          <button class="icon-button" id="change-room" type="button" title="Change room" aria-label="Change room">•••</button>
+        </div>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        <form class="composer" id="message-form">
+          <label class="sr-only" for="message-input">Write a message</label>
+          <input id="message-input" type="text" maxlength="1000" placeholder="Write a message…" autocomplete="off" required>
+          <button class="send-button" type="submit" aria-label="Send message"><span>Send</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="composer-hint"><span>Be kind to one another</span><span><kbd>ENTER</kbd> to send</span></div>
+      </section>
+    </section>
+    <footer>Realtime Chatroom <span>·</span> Built for good conversations</footer>
+  </main>
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <div class="dialog-top"><div><p class="eyebrow">Your chat</p><h2>Room settings</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label for="username-input">Display name</label><input id="username-input" maxlength="32" required>
+      <label for="room-input">Room name</label><input id="room-input" maxlength="48" required>
+      <button class="send-button dialog-save" value="save">Join room <span>↗</span></button>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
