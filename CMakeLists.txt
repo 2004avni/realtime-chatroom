@@ -7,10 +7,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(SQLite3 REQUIRED)
 
-add_executable(chatroom-server src/main.cpp)
-target_link_libraries(chatroom-server PRIVATE SQLite::SQLite3)
 if(WIN32)
+  add_executable(chatroom-server main.cpp)
   target_link_libraries(chatroom-server PRIVATE ws2_32)
+else()
+  add_executable(chatroom-server render_server.cpp)
 endif()
+target_link_libraries(chatroom-server PRIVATE SQLite::SQLite3)
 
-file(COPY ${CMAKE_SOURCE_DIR}/public DESTINATION ${CMAKE_BINARY_DIR})
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/public)
+file(COPY index.html app.js styles.css DESTINATION ${CMAKE_BINARY_DIR}/public)
