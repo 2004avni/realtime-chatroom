@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: realtime-chatroom
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
